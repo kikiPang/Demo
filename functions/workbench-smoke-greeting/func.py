@@ -16,7 +16,7 @@ def handler(ctx, data: io.BytesIO | None = None):
         name = payload.get('name', 'World')
         if not isinstance(name, str) or not 1 <= len(name.strip()) <= 80:
             raise ValueError('Name must be a string of 1 to 80 characters.')
-        prefix = os.environ.get('GREETING_PREFIX', '').strip() or 'Hello there'
+        prefix = os.environ.get('GREETING_PREFIX', '').strip() or 'Hello '
         result = {'message': f'{prefix}, {name.strip()}!'}
         status = 200
     except (UnicodeDecodeError, json.JSONDecodeError):
